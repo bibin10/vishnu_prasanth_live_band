@@ -1,0 +1,15 @@
+{
+  "name": "vishnu-prashanth-live-band",
+  "version": "1.0.0",
+  "description": "Official Website and Booking Management System for Vishnu Prashanth Live Band (Violinist, Vaikom, Kerala)",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

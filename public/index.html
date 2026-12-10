@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vishnu Prasanth Live Band | Acclaimed Violinist from Vaikom, Kerala</title>
+  <meta name="description" content="Experience the electrifying violin symphony of Vishnu Prasanth Live Band. Classical Carnatic fusion, contemporary film melodies, and high-energy live stage performances across Kerala and beyond.">
+  
+  <!-- Tailwind CSS & Google Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Carter+One&family=Cinzel:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/styles.css?v=7">
+  <script>
+    if (!location.hash && parseInt(sessionStorage.getItem('vp_scrollY'), 10) > 0) {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      document.documentElement.style.visibility = 'hidden';
+      setTimeout(function() { document.documentElement.style.visibility = ''; }, 800);
+    }
+  </script>
+
+  <!-- Three.js for 3D Angled Kinetic Audio Plane & Floating Music Elements -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: {
+              300: '#fde68a',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              glow: '#ffb703'
+            },
+            dark: {
+              900: '#07090e',
+              850: '#0c0f17',
+              800: '#111625',
+              700: '#1b233a'
+            }
+          },
+          fontFamily: {
+            carter: ['"Carter One"', 'cursive'],
+            cinzel: ['Cinzel', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-dark-900 text-slate-200 antialiased selection:bg-gold-500 selection:text-black">
+
+  <!-- STEADY FIXED STAGE BACKGROUND (Visible from 2nd section onwards while details scroll) -->
+  <div class="fixed inset-0 z-0 pointer-events-none select-none">
+    <img src="/img/bg-option-2.jpg?v=2" alt="" class="w-full h-full object-cover opacity-70">
+    <div class="absolute inset-0 bg-dark-900/25"></div>
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <header id="navbar" class="sticky top-0 z-50 backdrop-blur-md bg-dark-900/85 border-b border-slate-800 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-amber-600 to-yellow-400 p-[2px] shadow-lg shadow-amber-500/20 group-hover:shadow-amber-500/40 transition">
+          <div class="w-full h-full bg-dark-900 rounded-full flex items-center justify-center text-gold-400">
+            <i class="fa-solid fa-guitar text-xl rotate-45 transform"></i>
+          </div>
+        </div>
+        <div>
+          <span class="font-cinzel text-lg sm:text-xl font-bold tracking-wider text-white block group-hover:text-gold-400 transition">Vishnu Prasanth</span>
+          <span class="text-[10px] tracking-[0.25em] text-gold-400/90 uppercase font-semibold">Live Band • Vaikom, Kerala</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden md:flex items-center gap-6 font-cinzel text-[14px] lg:text-[15px] uppercase tracking-wider font-bold">
+        <a href="#about" class="nav-link-glow flex items-center gap-1.5"><i class="fa-solid fa-user-tie text-xs text-gold-400"></i><span>About</span></a>
+        <a href="#music" class="nav-link-glow flex items-center gap-1.5"><i class="fa-solid fa-music text-xs text-gold-400"></i><span>Music</span></a>
+        <a href="#youtube-lounge" class="nav-link-glow text-red-400 hover:text-red-300 flex items-center gap-1.5"><i class="fa-brands fa-youtube text-xs"></i><span>Videos</span></a>
+        <a href="#instagram-lounge" class="nav-link-glow text-pink-400 hover:text-pink-300 flex items-center gap-1.5"><i class="fa-brands fa-instagram text-xs"></i><span>Reels</span></a>
+        <a href="#shows" class="nav-link-glow flex items-center gap-1.5"><i class="fa-solid fa-calendar-days text-xs text-gold-400"></i><span>Live Shows</span></a>
+        <a href="#gallery" class="nav-link-glow flex items-center gap-1.5"><i class="fa-solid fa-images text-xs text-gold-400"></i><span>Gallery</span></a>
+      </nav>
+
+      <!-- Right End Contact Action Button -->
+      <div class="hidden sm:flex items-center gap-3">
+        <a href="#booking" class="font-cinzel text-xs font-bold uppercase tracking-widest text-black bg-gradient-to-r from-yellow-400 via-amber-400 to-amber-500 hover:brightness-110 px-5 py-2.5 rounded-full shadow-lg shadow-amber-500/20 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+          <i class="fa-solid fa-envelope text-xs"></i>
+          <span>Contact</span>
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <button id="mobileMenuBtn" class="md:hidden text-slate-300 hover:text-white p-2 rounded-lg" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-dark-850 border-b border-slate-800 px-6 py-5 space-y-4 font-cinzel text-[15px] uppercase tracking-wider font-semibold">
+      <a href="#about" class="block nav-link-glow"><i class="fa-solid fa-user-tie text-gold-400 mr-2.5"></i>About Vishnu Prasanth</a>
+      <a href="#music" class="block nav-link-glow"><i class="fa-solid fa-music text-gold-400 mr-2.5"></i>Music & Tracks</a>
+      <a href="#youtube-lounge" class="block nav-link-glow text-red-400"><i class="fa-brands fa-youtube mr-2.5"></i>YouTube Live Stage</a>
+      <a href="#instagram-lounge" class="block nav-link-glow text-pink-400"><i class="fa-brands fa-instagram mr-2.5"></i>Instagram Reels Studio</a>
+      <a href="#shows" class="block nav-link-glow"><i class="fa-solid fa-calendar-days text-gold-400 mr-2.5"></i>Upcoming Live Shows</a>
+      <a href="#gallery" class="block nav-link-glow"><i class="fa-solid fa-images text-gold-400 mr-2.5"></i>Photo & Video Gallery</a>
+      <a href="#booking" class="block text-gold-400 font-bold hover:text-gold-300 pt-2 border-t border-slate-800"><i class="fa-solid fa-envelope mr-2.5"></i>Contact / Enquire</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative z-10 min-h-[96vh] flex items-center overflow-hidden bg-dark-900">
+    
+    <!-- 3D Kinetic Angled WebGL Canvas (Behind every object in hero page) -->
+    <canvas id="hero-3d-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- FULL SIZE 3D VIOLIN HERO BACKGROUND (Covering the left side, seamlessly flush with navbar) -->
+    <div class="absolute inset-0 z-10 overflow-hidden pointer-events-none">
+      <img src="/img/bg-option-1.jpg" 
+           alt="3D Concert Violin - Vishnu Prasanth Live Band" 
+           class="w-full h-full object-cover object-left">
+      
+      <!-- Soft gradient blending on the right half only (left half stays completely clear with zero vignette) -->
+      <div class="absolute inset-y-0 left-1/2 right-0 bg-gradient-to-r from-transparent via-dark-900/55 to-dark-900 hidden md:block"></div>
+    </div>
+
+    <!-- Seamless Bottom Dissolve Transition from Hero into About Section -->
+    <div class="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-dark-850 via-dark-850/65 to-transparent pointer-events-none" style="z-index: 16;"></div>
+
+    <!-- Portrait of Vishnu Prasanth at the Right End of the Screen (Explicit z-index: 15 above violin backdrop) -->
+    <div class="absolute top-0 right-0 w-[420px] sm:w-[540px] lg:w-[640px] h-full pointer-events-none select-none overflow-hidden" style="z-index: 15;">
+      <img src="/img/vishnu-prashanth.jpg" 
+           alt="Vishnu Prasanth Live Concert" 
+           class="w-full h-full object-cover opacity-75 lg:opacity-85 filter contrast-110"
+           style="object-position: 50% 8%;">
+      
+      <!-- Gentle edge fading to blend seamlessly with the dark stage -->
+      <div class="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-dark-900 via-dark-900/40 to-transparent"></div>
+      <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-dark-900 via-dark-900/50 to-transparent"></div>
+    </div>
+
+    <!-- Dedicated 2D Canvas for 100+ Rising Musical Notes from the Strings (Guaranteed Rendering & 60fps) -->
+    <canvas id="hero-notes-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-30"></canvas>
+
+    <!-- Hero Content Overlay (Aligned to the Right Half to let the full 3D violin shine on the left) -->
+    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-14 pb-40 sm:pt-20 sm:pb-44 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <!-- Left spacer on desktop so the full-size 3D violin is completely visible & highlighted -->
+        <div class="hidden lg:block lg:col-span-4 pointer-events-none"></div>
+
+        <!-- Right Side: Headline, Bio & Action Buttons (Shifted ~1 inch leftward via col-span-8 and translate-x-[-24px]) -->
+        <div class="lg:col-span-8 relative text-center lg:text-left bg-dark-900/60 lg:bg-transparent backdrop-blur-sm lg:backdrop-blur-none p-6 sm:p-8 rounded-3xl border border-slate-800/60 lg:border-none shadow-2xl lg:shadow-none lg:-translate-x-12">
+          
+          <div class="relative z-10">
+            <!-- Main Headline with Continuous Running Color -->
+            <h1 class="font-cinzel text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+              <span class="running-title-gradient">VISHNU PRASANTH</span><br>
+              <span class="running-title-live">LIVE BAND</span>
+            </h1>
+
+            <!-- Description -->
+            <p class="max-w-xl mx-auto lg:mx-0 text-base text-slate-200 mb-8 font-normal leading-relaxed drop-shadow">
+              Led by acclaimed violinist <strong class="text-white font-semibold">Vishnu Prasanth</strong> from the cultural heart of Vaikom. Blending soulful Carnatic ragas, foot-tapping Western fusion, and high-energy Malayalam & Indian film melodies for unforgettable live concert experiences.
+            </p>
+
+            <!-- CTA Buttons (Style #43: Corporate Gala Card Style for all 3 Actions) -->
+            <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-4 mb-2">
+              
+              <!-- 1. Book For Events (Gold Corporate Gala Style) -->
+              <a href="#booking" class="inline-flex w-full sm:w-auto items-center justify-between gap-4 px-5 py-3.5 rounded-2xl text-xs font-cinzel font-bold uppercase tracking-wider text-gold-400 bg-dark-850/90 border border-slate-700 hover:border-gold-400 backdrop-blur-md shadow-xl hover:shadow-[0_0_25px_rgba(245,158,11,0.3)] transition duration-300 group">
+                <div class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-bolt text-gold-400 text-xs"></i>
+                  <span>Book For Events</span>
+                </div>
+                <div class="w-7 h-7 rounded-full bg-gold-500/10 flex items-center justify-center text-gold-400 group-hover:bg-gold-400 group-hover:text-black transition">
+                  <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-0.5 transition transform"></i>
+                </div>
+              </a>
+
+              <!-- 2. Listen Preview (Gold Corporate Gala Style) -->
+              <a href="#music" class="inline-flex w-full sm:w-auto items-center justify-between gap-4 px-5 py-3.5 rounded-2xl text-xs font-cinzel font-bold uppercase tracking-wider text-gold-400 bg-dark-850/90 border border-slate-700 hover:border-gold-400 backdrop-blur-md shadow-xl hover:shadow-[0_0_25px_rgba(245,158,11,0.3)] transition duration-300 group">
+                <div class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-circle-play text-gold-400 text-sm"></i>
+                  <span>Listen Preview</span>
+                </div>
+                <div class="w-7 h-7 rounded-full bg-gold-500/10 flex items-center justify-center text-gold-400 group-hover:bg-gold-400 group-hover:text-black transition">
+                  <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-0.5 transition transform"></i>
+                </div>
+              </a>
+
+              <!-- 3. WhatsApp Direct (Gold Corporate Gala Style) -->
+              <a href="https://wa.me/919995236192?text=Hello%20Vishnu%20Prasanth%20Live%20Band,%20I%20would%20like%20to%20enquire%20about%20booking%20your%20band%20/%20violin%20classes." target="_blank" rel="noopener" class="inline-flex w-full sm:w-auto items-center justify-between gap-4 px-5 py-3.5 rounded-2xl text-xs font-cinzel font-bold uppercase tracking-wider text-gold-400 bg-dark-850/90 border border-slate-700 hover:border-gold-400 backdrop-blur-md shadow-xl hover:shadow-[0_0_25px_rgba(245,158,11,0.3)] transition duration-300 group">
+                <div class="flex items-center gap-2.5">
+                  <i class="fa-brands fa-whatsapp text-gold-400 text-base"></i>
+                  <span>WhatsApp Direct</span>
+                </div>
+                <div class="w-7 h-7 rounded-full bg-gold-500/10 flex items-center justify-center text-gold-400 group-hover:bg-gold-400 group-hover:text-black transition">
+                  <i class="fa-solid fa-arrow-right text-xs group-hover:translate-x-0.5 transition transform"></i>
+                </div>
+              </a>
+
+            </div>
+
+            <!-- Quick Metrics Strip -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12 pt-8 border-t border-slate-800/80 text-center lg:text-left">
+              <div>
+                <div class="text-2xl lg:text-3xl font-extrabold text-gold-400 font-cinzel">500+</div>
+                <div class="text-[11px] uppercase tracking-widest text-slate-300 mt-0.5">Live Concerts</div>
+              </div>
+              <div>
+                <div class="text-2xl lg:text-3xl font-extrabold text-white font-cinzel">15+</div>
+                <div class="text-[11px] uppercase tracking-widest text-slate-300 mt-0.5">Years Strings</div>
+              </div>
+              <div>
+                <div class="text-2xl lg:text-3xl font-extrabold text-gold-400 font-cinzel">6-Piece</div>
+                <div class="text-[11px] uppercase tracking-widest text-slate-300 mt-0.5">Live Ensemble</div>
+              </div>
+              <div>
+                <div class="text-2xl lg:text-3xl font-extrabold text-white font-cinzel">100%</div>
+                <div class="text-[11px] uppercase tracking-widest text-slate-300 mt-0.5">Audience Thrill</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 5 Musical Strings Staff Bar positioned 2cm above bottom of hero -->
+    <div id="hero-music-strings" class="music-strings-container cursor-pointer" title="Hover strings to vibrate and release musical notes upwards">
+      <div class="music-string-line" data-string="1"></div>
+      <div class="music-string-line" data-string="2"></div>
+      <div class="music-string-line" data-string="3"></div>
+      <div class="music-string-line" data-string="4"></div>
+      <div class="music-string-line" data-string="5"></div>
+    </div>
+  </section>
+
+  <!-- AUDIO ELEMENT (Audio engine stays functional for all tracks) -->
+  <audio id="audioElement" preload="metadata"></audio>
+
+  <!-- ABOUT Vishnu Prasanth SECTION -->
+  <section id="about" class="py-24 bg-transparent relative z-10 overflow-hidden">
+    <div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-dark-850 via-dark-850/65 to-transparent pointer-events-none z-0"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Image & Bio Card -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative mx-auto max-w-md rounded-2xl overflow-hidden border-2 border-gold-500/30 shadow-2xl group">
+            <img src="/img/vishnu-prashanth.jpg" 
+                 alt="Vishnu Prasanth Violin Performance" 
+                 class="w-full h-[520px] object-cover object-top group-hover:scale-105 transition duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-900 via-dark-900/30 to-transparent"></div>
+            
+            <div class="absolute bottom-6 left-6 right-6">
+              <span class="bg-gold-500/20 text-gold-300 border border-gold-500/30 text-xs px-3 py-1 rounded-full uppercase tracking-wider font-semibold">Master Violinist & Guru</span>
+              <h3 class="text-2xl font-cinzel font-bold text-white mt-2">Vishnu Prasanth</h3>
+              <p class="text-sm text-slate-300">Concert Performer & Violin Educator • Vaikom, Kerala</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Text Description -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-bold uppercase tracking-wider mb-3">
+            <i class="fa-solid fa-award"></i> The Artist & The Journey
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-cinzel font-bold text-white mb-6 leading-tight">
+            Where Ancient Carnatic Ragas Meet Electric Rock & Soul
+          </h2>
+          
+          <p class="text-slate-300 text-base leading-relaxed mb-4">
+            Born and nurtured in the temple town of <strong>Vaikom, Kerala</strong>, Vishnu Prasanth began his musical pursuit at an early age. Steeped in traditional Carnatic violin discipline under legendary gurus, he developed an innate precision, emotional depth, and swift finger dexterity that defines his sound.
+          </p>
+
+          <p class="text-slate-300 text-base leading-relaxed mb-6">
+            Beyond the concert stage, Vishnu is a dedicated <strong>Violin Teacher and Mentor</strong>, training aspiring violinists in both classical Carnatic foundations and contemporary bowing techniques. With the vision to make Indian classical strings resonate with modern audiences, he formed the <strong>Vishnu Prasanth Live Band</strong>, celebrated for blending ancient ragas with progressive rock drums, ambient synths, and Kerala's traditional percussion elements.
+          </p>
+
+          <!-- Highlights Checklist -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+            <div class="flex items-start gap-3 bg-dark-900/60 p-3.5 rounded-xl border border-slate-800">
+              <i class="fa-solid fa-graduation-cap text-gold-400 text-lg mt-0.5"></i>
+              <div>
+                <h4 class="text-sm font-semibold text-white">Violin Guru & Educator</h4>
+                <p class="text-xs text-slate-400">Personal & online violin coaching for beginners and advanced students.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 bg-dark-900/60 p-3.5 rounded-xl border border-slate-800">
+              <i class="fa-solid fa-check-circle text-gold-400 text-lg mt-0.5"></i>
+              <div>
+                <h4 class="text-sm font-semibold text-white">Classical Purity</h4>
+                <p class="text-xs text-slate-400">Authentic Carnatic ragas, thillanas, and swara improvisations.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 bg-dark-900/60 p-3.5 rounded-xl border border-slate-800">
+              <i class="fa-solid fa-check-circle text-gold-400 text-lg mt-0.5"></i>
+              <div>
+                <h4 class="text-sm font-semibold text-white">Electrifying Fusion</h4>
+                <p class="text-xs text-slate-400">5-String electric violin paired with modern progressive beats.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 bg-dark-900/60 p-3.5 rounded-xl border border-slate-800">
+              <i class="fa-solid fa-check-circle text-gold-400 text-lg mt-0.5"></i>
+              <div>
+                <h4 class="text-sm font-semibold text-white">Film & Evergreen Medleys</h4>
+                <p class="text-xs text-slate-400">Malayalam, Tamil & Hindi chartbusters rearranged for violin.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#booking" class="gold-btn px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider text-black bg-gradient-to-r from-yellow-400 to-amber-500 hover:brightness-110 shadow-lg shadow-amber-500/20">
+              Schedule An Event Call
+            </a>
+            <a href="#shows" class="text-sm text-slate-300 hover:text-gold-400 font-semibold flex items-center gap-2">
+              View Upcoming Live Concerts <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MUSIC & PLAYLIST SECTION -->
+  <section id="music" class="py-24 bg-dark-900/25 relative z-10 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-bold uppercase tracking-wider mb-3">
+          <i class="fa-solid fa-music"></i> Sonic Experience
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-cinzel font-bold text-white mb-4">Listen to Signature Tracks</h2>
+        <p class="text-slate-400 text-sm sm:text-base">
+          Click on any track to load it into the interactive audio player. From meditative acoustic ragas to high-energy stage fusion.
+        </p>
+      </div>
+
+      <!-- Tracks Grid -->
+      <div id="tracksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Rendered dynamically by app.js -->
+        <div class="animate-pulse bg-dark-800 p-6 rounded-2xl border border-slate-800 h-32"></div>
+        <div class="animate-pulse bg-dark-800 p-6 rounded-2xl border border-slate-800 h-32"></div>
+      </div>
+
+      <!-- Music Streaming & Social Links -->
+      <div class="mt-12 p-6 rounded-2xl bg-dark-850 border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <h4 class="text-lg font-bold text-white">Stream & Follow Vishnu Prasanth</h4>
+          <p class="text-xs text-slate-400 mt-1">Available across digital platforms, YouTube <span class="text-red-400 font-semibold">@vishnuprasanth9241</span> & Instagram <span class="text-pink-400 font-semibold">@vishnuprasanthliveband</span></p>
+        </div>
+        <div class="flex items-center gap-4 text-2xl text-slate-400">
+          <a href="https://spotify.com" target="_blank" rel="noopener" class="hover:text-emerald-400 transition" title="Spotify"><i class="fa-brands fa-spotify"></i></a>
+          <a href="https://www.youtube.com/@vishnuprasanth9241" target="_blank" rel="noopener" class="hover:text-red-500 transition" title="YouTube @vishnuprasanth9241"><i class="fa-brands fa-youtube"></i></a>
+          <a href="https://apple.com" target="_blank" rel="noopener" class="hover:text-slate-200 transition" title="Apple Music"><i class="fa-brands fa-apple"></i></a>
+          <a href="https://www.instagram.com/vishnuprasanthliveband" target="_blank" rel="noopener" class="hover:text-pink-400 transition" title="Instagram @vishnuprasanthliveband"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 1. YOUTUBE CONCERT THEATER (In-Page Video Player with Interactive Setlist) -->
+  <!-- ========================================================================= -->
+  <section id="youtube-lounge" class="py-24 bg-dark-850/25 relative z-10 overflow-hidden border-t border-b border-slate-800/60">
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-red-600/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-950/60 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-wider mb-3">
+          <i class="fa-brands fa-youtube text-red-500"></i> YouTube Live Stage
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-cinzel font-bold text-white mb-3 leading-tight">
+          Concert Cinema & Live Recitals
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base">
+          Watch and listen to full concert performances directly inside the website without leaving the page.
+        </p>
+        <div class="inline-flex items-center gap-2 text-xs font-semibold text-slate-400 mt-4">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span>
+          <span>In-Page High-Definition Stream</span>
+        </div>
+      </div>
+
+      <!-- YouTube Theater Console Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left: Main Theater Screen (16:9 Aspect Ratio) -->
+        <div class="lg:col-span-8 bg-black rounded-3xl overflow-hidden border border-slate-800 shadow-[0_0_50px_rgba(239,68,68,0.15)] relative group">
+          <div class="relative w-full aspect-video bg-dark-900">
+            <iframe id="youtubeMainIframe"
+                    class="w-full h-full"
+                    src="https://www.youtube-nocookie.com/embed/25x7XJThT5M?enablejsapi=1&rel=0&modestbranding=1" 
+                    title="Vishnu Prasanth Live Band YouTube Performance"
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    allowfullscreen>
+            </iframe>
+          </div>
+          <div class="p-5 bg-dark-900/90 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span id="ytPlayingBadge" class="text-[10px] uppercase tracking-widest text-red-400 font-bold">Now Playing</span>
+              <h3 id="ytCurrentTitle" class="text-base sm:text-lg font-cinzel font-bold text-white mt-0.5">KADHALE EN KADHALE VIOLIN COVER</h3>
+              <p id="ytCurrentDesc" class="text-xs text-slate-400">#DUETMOVIE #AR RAHMAN#SPB#VISHNUPRASANTH</p>
+            </div>
+            <a href="https://www.youtube.com/@vishnuprasanth9241" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-red-600/90 hover:bg-red-600 transition shadow-lg shadow-red-950 flex-shrink-0">
+              <i class="fa-brands fa-youtube"></i> Subscribe @vishnuprasanth9241
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Curated Concert Queue / Switcher -->
+        <div class="lg:col-span-4 bg-dark-900 rounded-3xl p-5 border border-slate-800 shadow-xl flex flex-col">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-3">
+            <span class="text-xs uppercase tracking-wider font-bold text-gold-400 font-cinzel">Concert Playlist</span>
+            <span id="ytVideoCount" class="text-[11px] text-slate-400 font-mono">4 Performances</span>
+          </div>
+
+          <div class="space-y-3" id="ytPlaylistContainer">
+            <!-- Dynamically populated from SQLite database via /api/youtube -->
+            <div class="animate-pulse flex items-center gap-3 p-3 bg-dark-850 rounded-2xl border border-slate-800">
+              <div class="w-20 h-14 bg-slate-800 rounded-xl"></div>
+              <div class="space-y-2 flex-1">
+                <div class="h-3 bg-slate-800 rounded w-1/3"></div>
+                <div class="h-3 bg-slate-700 rounded w-3/4"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- 2. INSTAGRAM REELS LOUNGE (Interactive Vertical Reels Phone Deck) -->
+  <!-- ========================================================================= -->
+  <section id="instagram-lounge" class="py-24 bg-dark-900/25 relative z-10 overflow-hidden">
+    <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-pink-600/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-pink-500/10 via-purple-500/10 to-yellow-500/10 border border-pink-500/30 text-pink-400 text-xs font-bold uppercase tracking-wider mb-3">
+          <i class="fa-brands fa-instagram text-pink-500"></i> Instagram Reels Studio • @vishnuprasanthliveband
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-cinzel font-bold text-white mb-3">
+          Instant Reels & Viral String Bites
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base">
+          Experience bite-sized violin improvisations, backstage rehearsals, and trending song covers in full vertical reel format.
+        </p>
+      </div>
+
+      <!-- Reels Deck Grid: Interactive Phone Cards that play in-page -->
+      <div id="reelsDeckContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Reel Card 1: Vaseegara -->
+        <div class="reel-phone-card bg-dark-850 rounded-3xl overflow-hidden border border-slate-800 hover:border-pink-500/50 transition shadow-2xl group flex flex-col">
+          <div class="relative aspect-[9/16] bg-black overflow-hidden">
+            <video id="reelVideo_1" 
+                   class="w-full h-full object-cover" 
+                   loop 
+                   playsinline 
+                   preload="metadata"
+                   poster="/videos/poster_C7OeVSoxCNI.jpg"
+                   src="/videos/reel_C7OeVSoxCNI.mp4">
+            </video>
+            
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 pointer-events-none"></div>
+            
+            <div class="absolute top-3 left-3 right-3 flex items-center justify-between text-white text-xs">
+              <div class="flex items-center gap-2">
+                <img src="/img/vishnu-prashanth.jpg" alt="Vishnu" class="w-6 h-6 rounded-full border border-pink-400 object-cover object-top">
+                <span class="font-bold text-[11px] drop-shadow">vishnuprasanth...</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-pink-600/80 text-[10px] font-bold">REEL</span>
+            </div>
+
+            <button onclick="toggleReelPlay('reelVideo_1', this)" 
+                    class="reel-play-trigger absolute inset-0 m-auto w-14 h-14 rounded-full bg-pink-600/80 hover:bg-pink-500 text-white flex items-center justify-center text-xl transition transform hover:scale-110 shadow-2xl backdrop-blur-sm"
+                    aria-label="Play Reel">
+              <i class="fa-solid fa-play ml-1"></i>
+            </button>
+
+            <div class="absolute bottom-3 left-3 right-3 text-white pointer-events-none">
+              <p class="text-xs font-semibold drop-shadow line-clamp-2">Vaseegara</p>
+              <div class="flex items-center gap-2 mt-2 text-[10px] text-pink-300">
+                <i class="fa-solid fa-music text-xs animate-spin" style="animation-duration: 4s;"></i>
+                <span class="truncate">Original Audio - Vishnu Prasanth</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 bg-dark-900 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800">
+            <span class="flex items-center gap-1.5 text-pink-400 font-semibold"><i class="fa-regular fa-heart"></i> 5.8k</span>
+            <span class="flex items-center gap-1.5"><i class="fa-regular fa-comment"></i> 45</span>
+            <a href="https://www.instagram.com/p/C7OeVSoxCNI/" target="_blank" rel="noopener" class="text-gold-400 hover:text-white font-bold text-[11px]">View on Insta</a>
+          </div>
+        </div>
+
+        <!-- Reel Card 2: Innu Konjam Neram -->
+        <div class="reel-phone-card bg-dark-850 rounded-3xl overflow-hidden border border-slate-800 hover:border-pink-500/50 transition shadow-2xl group flex flex-col">
+          <div class="relative aspect-[9/16] bg-black overflow-hidden">
+            <video id="reelVideo_2" 
+                   class="w-full h-full object-cover" 
+                   loop 
+                   playsinline 
+                   preload="metadata"
+                   poster="/videos/poster_Dd_XxT7RU4M.jpg"
+                   src="/videos/reel_Dd_XxT7RU4M.mp4">
+            </video>
+            
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 pointer-events-none"></div>
+            
+            <div class="absolute top-3 left-3 right-3 flex items-center justify-between text-white text-xs">
+              <div class="flex items-center gap-2">
+                <img src="/img/vishnu-prashanth.jpg" alt="Vishnu" class="w-6 h-6 rounded-full border border-pink-400 object-cover object-top">
+                <span class="font-bold text-[11px] drop-shadow">vishnuprasanth...</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-pink-600/80 text-[10px] font-bold">ACOUSTIC</span>
+            </div>
+
+            <button onclick="toggleReelPlay('reelVideo_2', this)" 
+                    class="reel-play-trigger absolute inset-0 m-auto w-14 h-14 rounded-full bg-pink-600/80 hover:bg-pink-500 text-white flex items-center justify-center text-xl transition transform hover:scale-110 shadow-2xl backdrop-blur-sm"
+                    aria-label="Play Reel">
+              <i class="fa-solid fa-play ml-1"></i>
+            </button>
+
+            <div class="absolute bottom-3 left-3 right-3 text-white pointer-events-none">
+              <p class="text-xs font-semibold drop-shadow line-clamp-2">Innu Konjam Neram</p>
+              <div class="flex items-center gap-2 mt-2 text-[10px] text-pink-300">
+                <i class="fa-solid fa-music text-xs animate-spin" style="animation-duration: 4s;"></i>
+                <span class="truncate">Innu Konjam Neram</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 bg-dark-900 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800">
+            <span class="flex items-center gap-1.5 text-pink-400 font-semibold"><i class="fa-regular fa-heart"></i> 8.9k</span>
+            <span class="flex items-center gap-1.5"><i class="fa-regular fa-comment"></i> 45</span>
+            <a href="https://www.instagram.com/p/Dd_XxT7RU4M/" target="_blank" rel="noopener" class="text-gold-400 hover:text-white font-bold text-[11px]">View on Insta</a>
+          </div>
+        </div>
+
+        <!-- Reel Card 3: Nila Paithale -->
+        <div class="reel-phone-card bg-dark-850 rounded-3xl overflow-hidden border border-slate-800 hover:border-pink-500/50 transition shadow-2xl group flex flex-col">
+          <div class="relative aspect-[9/16] bg-black overflow-hidden">
+            <video id="reelVideo_3" 
+                   class="w-full h-full object-cover" 
+                   loop 
+                   playsinline 
+                   preload="metadata"
+                   poster="/videos/reel_DMB7w8ShZGF.jpg"
+                   src="/videos/reel_DMB7w8ShZGF.mp4">
+            </video>
+            
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 pointer-events-none"></div>
+            
+            <div class="absolute top-3 left-3 right-3 flex items-center justify-between text-white text-xs">
+              <div class="flex items-center gap-2">
+                <img src="/img/vishnu-prashanth.jpg" alt="Vishnu" class="w-6 h-6 rounded-full border border-pink-400 object-cover object-top">
+                <span class="font-bold text-[11px] drop-shadow">vishnuprasanth...</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-pink-600/80 text-[10px] font-bold">STUDIO JAM</span>
+            </div>
+
+            <button onclick="toggleReelPlay('reelVideo_3', this)" 
+                    class="reel-play-trigger absolute inset-0 m-auto w-14 h-14 rounded-full bg-pink-600/80 hover:bg-pink-500 text-white flex items-center justify-center text-xl transition transform hover:scale-110 shadow-2xl backdrop-blur-sm"
+                    aria-label="Play Reel">
+              <i class="fa-solid fa-play ml-1"></i>
+            </button>
+
+            <div class="absolute bottom-3 left-3 right-3 text-white pointer-events-none">
+              <p class="text-xs font-semibold drop-shadow line-clamp-2">Nila Paithale</p>
+              <div class="flex items-center gap-2 mt-2 text-[10px] text-pink-300">
+                <i class="fa-solid fa-music text-xs animate-spin" style="animation-duration: 4s;"></i>
+                <span class="truncate">Live Jam Jam Room Audio</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 bg-dark-900 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800">
+            <span class="flex items-center gap-1.5 text-pink-400 font-semibold"><i class="fa-regular fa-heart"></i> 6.1k</span>
+            <span class="flex items-center gap-1.5"><i class="fa-regular fa-comment"></i> 45</span>
+            <a href="https://www.instagram.com/p/DMB7w8ShZGF/" target="_blank" rel="noopener" class="text-gold-400 hover:text-white font-bold text-[11px]">View on Insta</a>
+          </div>
+        </div>
+
+        <!-- Reel Card 4: Puthu Vellai mazhai -->
+        <div class="reel-phone-card bg-dark-850 rounded-3xl overflow-hidden border border-slate-800 hover:border-pink-500/50 transition shadow-2xl group flex flex-col">
+          <div class="relative aspect-[9/16] bg-black overflow-hidden">
+            <video id="reelVideo_4" 
+                   class="w-full h-full object-cover" 
+                   loop 
+                   playsinline 
+                   preload="metadata"
+                   poster="/videos/reel_DFZCiqGhWyz.jpg"
+                   src="/videos/reel_DFZCiqGhWyz.mp4">
+            </video>
+            
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 pointer-events-none"></div>
+            
+            <div class="absolute top-3 left-3 right-3 flex items-center justify-between text-white text-xs">
+              <div class="flex items-center gap-2">
+                <img src="/img/vishnu-prashanth.jpg" alt="Vishnu" class="w-6 h-6 rounded-full border border-pink-400 object-cover object-top">
+                <span class="font-bold text-[11px] drop-shadow">vishnuprasanth...</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-pink-600/80 text-[10px] font-bold">LIVE STAGE</span>
+            </div>
+
+            <button onclick="toggleReelPlay('reelVideo_4', this)" 
+                    class="reel-play-trigger absolute inset-0 m-auto w-14 h-14 rounded-full bg-pink-600/80 hover:bg-pink-500 text-white flex items-center justify-center text-xl transition transform hover:scale-110 shadow-2xl backdrop-blur-sm"
+                    aria-label="Play Reel">
+              <i class="fa-solid fa-play ml-1"></i>
+            </button>
+
+            <div class="absolute bottom-3 left-3 right-3 text-white pointer-events-none">
+              <p class="text-xs font-semibold drop-shadow line-clamp-2">Puthu Vellai mazhai</p>
+              <div class="flex items-center gap-2 mt-2 text-[10px] text-pink-300">
+                <i class="fa-solid fa-music text-xs animate-spin" style="animation-duration: 4s;"></i>
+                <span class="truncate">Live Stadium Soundboard</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 bg-dark-900 flex items-center justify-between text-xs text-slate-400 border-t border-slate-800">
+            <span class="flex items-center gap-1.5 text-pink-400 font-semibold"><i class="fa-regular fa-heart"></i> 12.4k</span>
+            <span class="flex items-center gap-1.5"><i class="fa-regular fa-comment"></i> 45</span>
+            <a href="https://www.instagram.com/p/DFZCiqGhWyz/" target="_blank" rel="noopener" class="text-gold-400 hover:text-white font-bold text-[11px]">View on Insta</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+    </div>
+  </section>
+
+  <!-- THE BAND ENSEMBLE SECTION -->
+  <section id="band" class="py-24 bg-dark-850/25 relative z-10 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-bold uppercase tracking-wider mb-3">
+          <i class="fa-solid fa-users"></i> The Ensemble
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-cinzel font-bold text-white mb-4">Meet The Powerhouse Band</h2>
+        <p class="text-slate-400 text-sm sm:text-base">
+          A collective of Kerala’s finest session artists and virtuoso instrumentalists complementing Vishnu’s lead violin.
+        </p>
+      </div>
+
+      <div id="bandMembersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Member 1 -->
+        <div class="bg-dark-900 rounded-2xl p-6 border border-slate-800 hover:border-gold-500/40 transition group">
+          <div class="w-24 h-24 mx-auto rounded-full overflow-hidden border-2 border-gold-400 mb-4 shadow-lg group-hover:scale-105 transition">
+            <img src="/img/vishnu-prashanth.jpg" alt="Vishnu Prasanth" class="w-full h-full object-cover object-top">
+          </div>
+          <div class="text-center">
+            <h3 class="text-lg font-bold text-white font-cinzel">Vishnu Prasanth</h3>
+            <span class="text-xs text-gold-400 uppercase tracking-wider font-semibold">Lead Violin & Bandleader</span>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">Virtuoso acoustic & 5-string electric violin, Carnatic arrangements & musical direction.</p>
+          </div>
+        </div>
+
+        <!-- Member 2 -->
+        <div class="bg-dark-900 rounded-2xl p-6 border border-slate-800 hover:border-gold-500/40 transition group">
+          <div class="w-24 h-24 mx-auto rounded-full overflow-hidden border-2 border-slate-700 mb-4 shadow-lg group-hover:scale-105 transition">
+            <img src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?w=300&auto=format&fit=crop&q=80" alt="Percussion" class="w-full h-full object-cover">
+          </div>
+          <div class="text-center">
+            <h3 class="text-lg font-bold text-white font-cinzel">Anoop Vaikom</h3>
+            <span class="text-xs text-gold-400 uppercase tracking-wider font-semibold">Traditional & Ethnic Percussion</span>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">Mridangam, Ghatam, Chenda, and Temple Idakka bringing Kerala's cultural soul.</p>
+          </div>
+        </div>
+
+        <!-- Member 3 -->
+        <div class="bg-dark-900 rounded-2xl p-6 border border-slate-800 hover:border-gold-500/40 transition group">
+          <div class="w-24 h-24 mx-auto rounded-full overflow-hidden border-2 border-slate-700 mb-4 shadow-lg group-hover:scale-105 transition">
+            <img src="/img/keyboards.jpg" alt="Keyboards" class="w-full h-full object-cover">
+          </div>
+          <div class="text-center">
+            <h3 class="text-lg font-bold text-white font-cinzel">Nikhil Raj</h3>
+            <span class="text-xs text-gold-400 uppercase tracking-wider font-semibold">Keyboards & Synth Orchestration</span>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">Harmonic beds, ambient textures, piano solos, and contemporary chord progressions.</p>
+          </div>
+        </div>
+
+        <!-- Member 4 -->
+        <div class="bg-dark-900 rounded-2xl p-6 border border-slate-800 hover:border-gold-500/40 transition group">
+          <div class="w-24 h-24 mx-auto rounded-full overflow-hidden border-2 border-slate-700 mb-4 shadow-lg group-hover:scale-105 transition">
+            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=300&auto=format&fit=crop&q=80" alt="Drums & Bass" class="w-full h-full object-cover">
+          </div>
+          <div class="text-center">
+            <h3 class="text-lg font-bold text-white font-cinzel">Renjith & Joe</h3>
+            <span class="text-xs text-gold-400 uppercase tracking-wider font-semibold">Drums & Bass Rhythm Section</span>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed">Acoustic drums, electronic pads, and 5-string bass guitar powering high-octane stage energy.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Performance Setups / Formats -->
+      <div class="mt-16 bg-gradient-to-r from-dark-900 via-dark-800 to-dark-900 p-8 rounded-3xl border border-gold-500/20">
+        <h3 class="text-xl font-cinzel font-bold text-white text-center mb-8">Performance Packages & Formats Available</h3>
+        <div id="packagesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <div class="bg-dark-900/80 p-5 rounded-2xl border border-slate-800">
+            <div class="text-gold-400 text-2xl mb-2"><i class="fa-solid fa-feather"></i></div>
+            <h4 class="font-bold text-white text-base">Acoustic Strings Trio</h4>
+            <p class="text-xs text-slate-400 mt-2">Violin, Keyboard & Acoustic Percussion. Ideal for intimate wedding muhurtham, cocktail dinners & VIP lounges.</p>
+          </div>
+
+          <div class="bg-dark-900/80 p-5 rounded-2xl border border-amber-500/40 shadow-lg">
+            <div class="text-gold-400 text-2xl mb-2"><i class="fa-solid fa-guitar"></i></div>
+            <h4 class="font-bold text-white text-base">The Full Fusion Sextet (Most Popular)</h4>
+            <p class="text-xs text-slate-400 mt-2">6-piece band with electric violin, live drums, bass, synth, Mridangam & Chenda. Tailor-made for big wedding receptions, mega stage shows & college fests.</p>
+          </div>
+
+          <div class="bg-dark-900/80 p-5 rounded-2xl border border-slate-800">
+            <div class="text-gold-400 text-2xl mb-2"><i class="fa-solid fa-landmark"></i></div>
+            <h4 class="font-bold text-white text-base">Carnatic Classical Concert</h4>
+            <p class="text-xs text-slate-400 mt-2">Traditional Carnatic violin recital with Mridangam and Ghatam for temple festivals (Utsavams), sabhas, and classical cultural programs.</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- UPCOMING LIVE SHOWS / CONCERTS -->
+  <section id="shows" class="py-24 bg-dark-900/25 relative z-10 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-bold uppercase tracking-wider mb-3">
+            <i class="fa-solid fa-calendar-days"></i> Tour & Dates
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-cinzel font-bold text-white">Upcoming Live Concerts</h2>
+        </div>
+        <p class="text-slate-400 text-sm max-w-md mt-4 md:mt-0">
+          Catch Vishnu Prasanth Live Band at upcoming concerts, cultural festivals, and prestigious venues across South India.
+        </p>
+      </div>
+
+      <!-- Events List -->
+      <div id="eventsContainer" class="space-y-4">
+        <!-- Rendered dynamically via app.js -->
+        <div class="animate-pulse bg-dark-850 p-6 rounded-2xl border border-slate-800 h-24"></div>
+      </div>
+
+      <div class="mt-8 text-center bg-dark-850/50 p-6 rounded-2xl border border-dashed border-slate-800">
+        <p class="text-sm text-slate-300">Want to host Vishnu Prasanth Live Band at your city, college, or private celebration?</p>
+        <a href="#booking" class="inline-block mt-3 text-gold-400 hover:text-gold-300 font-semibold text-sm underline">
+          Request a date for your venue &rarr;
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GALLERY SECTION -->
+  <section id="gallery" class="py-24 bg-dark-850/25 relative z-10 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-bold uppercase tracking-wider mb-3">
+          <i class="fa-solid fa-camera-retro"></i> Stage In Action
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-cinzel font-bold text-white mb-4">Photo & Stage Gallery</h2>
+        <p class="text-slate-400 text-sm sm:text-base">
+          Glimpses of electrifying live performances, audience celebrations, and backstage moments.
+        </p>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        
+        <div class="relative group rounded-xl overflow-hidden aspect-square border border-slate-800">
+          <img src="https://images.unsplash.com/photo-1511192336575-5a79af67a629?w=600&auto=format&fit=crop&q=80" alt="Violin close up" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+          <div class="absolute inset-0 bg-dark-900/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center p-4 text-center">
+            <span class="text-xs font-semibold text-gold-300">Acoustic Violin Solo</span>
+          </div>
+        </div>
+
+        <div class="relative group rounded-xl overflow-hidden aspect-square border border-slate-800">
+          <img src="https://images.unsplash.com/photo-1465847899084-d164df4dedc6?w=600&auto=format&fit=crop&q=80" alt="Live Stage lights" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+          <div class="absolute inset-0 bg-dark-900/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center p-4 text-center">
+            <span class="text-xs font-semibold text-gold-300">Cochin Arena Concert</span>
+          </div>
+        </div>
+
+        <div class="relative group rounded-xl overflow-hidden aspect-square border border-slate-800">
+          <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&auto=format&fit=crop&q=80" alt="Stage crowd festival" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+          <div class="absolute inset-0 bg-dark-900/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center p-4 text-center">
+            <span class="text-xs font-semibold text-gold-300">Vaikom Utsavam Night</span>
+          </div>
+        </div>
+
+        <div class="relative group rounded-xl overflow-hidden aspect-square border border-slate-800">
+          <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600&auto=format&fit=crop&q=80" alt="Electric concert lights" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+          <div class="absolute inset-0 bg-dark-900/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center p-4 text-center">
+            <span class="text-xs font-semibold text-gold-300">Wedding Sangeet Fusion</span>
+          </div>
+        </div>
+
+        <div class="relative group rounded-xl overflow-hidden aspect-square border border-slate-800">
+          <img src="/img/hero-band-3d.jpg" alt="Keys and Strings" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+          <div class="absolute inset-0 bg-dark-900/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center p-4 text-center">
+            <span class="text-xs font-semibold text-gold-300">Studio Jam & Orchestration</span>
+          </div>
+        </div>
+
+        <div class="relative group rounded-xl overflow-hidden aspect-square border border-slate-800">
+          <img src="/img/vishnu-prashanth.jpg" alt="Vishnu Prasanth on stage" class="w-full h-full object-cover object-top group-hover:scale-110 transition duration-500">
+          <div class="absolute inset-0 bg-dark-900/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center p-4 text-center">
+            <span class="text-xs font-semibold text-gold-300">Live Stage Performance - Vishnu Prasanth</span>
+          </div>
+        </div>
+
+        <div class="relative group rounded-xl overflow-hidden aspect-square border border-slate-800">
+          <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&auto=format&fit=crop&q=80" alt="Concert soundboard" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+          <div class="absolute inset-0 bg-dark-900/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center p-4 text-center">
+            <span class="text-xs font-semibold text-gold-300">High-Fidelity Audio Setup</span>
+          </div>
+        </div>
+
+        <div class="relative group rounded-xl overflow-hidden aspect-square border border-slate-800">
+          <img src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=600&auto=format&fit=crop&q=80" alt="Audience cheering" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+          <div class="absolute inset-0 bg-dark-900/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center p-4 text-center">
+            <span class="text-xs font-semibold text-gold-300">Live Stage Euphoria</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS / REVIEWS SECTION -->
+  <section id="reviews" class="py-24 bg-dark-900/25 relative z-10 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-bold uppercase tracking-wider mb-3">
+          <i class="fa-solid fa-star"></i> Words of Praise
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-cinzel font-bold text-white mb-4">What Clients & Critics Say</h2>
+        <p class="text-slate-400 text-sm sm:text-base">
+          Read genuine impressions from wedding planners, concert organizers, and music aficionados.
+        </p>
+      </div>
+
+      <div id="reviewsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Rendered dynamically via app.js -->
+        <div class="animate-pulse bg-dark-850 p-6 rounded-2xl border border-slate-800 h-48"></div>
+        <div class="animate-pulse bg-dark-850 p-6 rounded-2xl border border-slate-800 h-48"></div>
+        <div class="animate-pulse bg-dark-850 p-6 rounded-2xl border border-slate-800 h-48"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BOOKING & ENQUIRY SECTION -->
+  <section id="booking" class="py-24 bg-gradient-to-b from-dark-850/30 via-dark-900/40 to-black/85 relative z-10 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <!-- Booking Contact Info -->
+        <div class="lg:col-span-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs font-bold uppercase tracking-wider mb-3">
+            <i class="fa-solid fa-calendar-check"></i> Book Your Date
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-cinzel font-bold text-white mb-6">Let's Create Musical Magic Together</h2>
+          
+          <p class="text-slate-300 text-sm leading-relaxed mb-8">
+            Whether you are organizing a dream wedding in Kerala, an international festival, a temple celebration, or an intimate private gathering, Vishnu Prasanth Live Band ensures an unforgettable auditory spectacle.
+          </p>
+
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-lg flex-shrink-0">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white">Band Headquarters</h4>
+                <p class="text-xs text-slate-400 mt-0.5">Vaikom, Kottayam District, Kerala - 686141</p>
+                <p class="text-[11px] text-gold-400/80 mt-1">Available for pan-India and international tours</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-lg flex-shrink-0">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white">Direct Booking & Classes Hotline</h4>
+                <p class="text-xs text-slate-300 mt-0.5 font-medium"><a href="tel:+919995236192" class="hover:text-gold-400 transition">+91 99952 36192</a></p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Call or WhatsApp Vishnu directly for events & violin classes</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400 text-lg flex-shrink-0">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-white">Email Enquiries</h4>
+                <p class="text-xs text-slate-300 mt-0.5 font-medium">vishnuprasanthlive@gmail.com</p>
+                <p class="text-[11px] text-slate-400 mt-0.5">Responses typically within 24 hours</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Booking Form Container -->
+        <div class="lg:col-span-7">
+          <div class="bg-dark-850 p-8 sm:p-10 rounded-3xl border border-slate-800 shadow-2xl relative">
+            
+            <h3 class="text-xl font-cinzel font-bold text-white mb-2">Online Event Booking Enquiry</h3>
+            <p class="text-xs text-slate-400 mb-6">Fill out the details below. Our booking team will review availability and revert with rider requirements and package quotes.</p>
+
+            <form id="bookingForm" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1.5">Your Full Name *</label>
+                  <input type="text" name="name" required placeholder="e.g. Anand Varma" 
+                         class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-gold-400 transition">
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1.5">Phone Number (WhatsApp) *</label>
+                  <input type="tel" name="phone" required placeholder="e.g. +91 98470 12345" 
+                         class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-gold-400 transition">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1.5">Email Address</label>
+                  <input type="email" name="email" placeholder="e.g. anand@example.com" 
+                         class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-gold-400 transition">
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1.5">Event Type *</label>
+                  <select name="event_type" required 
+                          class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-gold-400 transition">
+                    <option value="" disabled selected>Select event category...</option>
+                    <option value="Wedding Reception">Wedding Reception</option>
+                    <option value="Engagement / Sangeet">Engagement / Sangeet</option>
+                    <option value="Public Concert / Mega Show">Public Concert / Mega Show</option>
+                    <option value="Temple Festival / Utsavam">Temple Festival / Utsavam</option>
+                    <option value="College Festival">College / Youth Festival</option>
+                    <option value="Corporate Gala">Corporate Gala / Annual Day</option>
+                    <option value="Private Celebration / Party">Private Celebration / Party</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1.5">Event Date *</label>
+                  <input type="date" name="event_date" required 
+                         class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-gold-400 transition">
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1.5">Venue & City *</label>
+                  <input type="text" name="location" required placeholder="e.g. Kochi, Kottayam, Trivandrum" 
+                         class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-gold-400 transition">
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 mb-1.5">Expected Guests</label>
+                  <input type="number" name="guest_count" placeholder="e.g. 500" 
+                         class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-gold-400 transition">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Special Requests / Song Preferences / Notes</label>
+                <textarea name="message" rows="3" placeholder="Tell us about the event timing, specific songs you'd love, sound setup, or acoustic preferences..." 
+                          class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-gold-400 transition"></textarea>
+              </div>
+
+              <!-- Submit button & Alert box -->
+              <div id="bookingAlert" class="hidden p-4 rounded-xl text-xs font-medium"></div>
+
+              <button type="submit" id="submitBookingBtn" class="w-full py-4 rounded-xl font-bold text-sm tracking-wider uppercase text-black bg-gradient-to-r from-yellow-400 via-amber-400 to-amber-500 hover:brightness-110 transition shadow-xl shadow-amber-500/20 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>Submit Booking Enquiry</span>
+              </button>
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-black border-t border-slate-800/80 py-10 text-slate-400 text-xs relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="w-full flex flex-col items-center justify-center gap-1.5 text-center text-slate-400">
+        <p class="text-sm sm:text-base font-bold text-slate-200">&copy; 2026 Vishnu Prasanth Live Band. All rights reserved.</p>
+        <p class="text-sm sm:text-base font-semibold text-slate-300">Designed by <span class="text-gold-400 font-bold">BIBIN JOSEPH</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll To Top Button -->
+  <button id="scrollToTopBtn" 
+          class="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-40 w-11 h-11 rounded-full bg-slate-800/90 hover:bg-gold-400 text-gold-400 hover:text-black border border-amber-500/30 hover:border-gold-400 shadow-xl backdrop-blur-md flex items-center justify-center transition-all duration-300 opacity-0 pointer-events-none translate-y-3 hover:scale-110"
+          aria-label="Scroll to top"
+          title="Back to Top">
+    <i class="fa-solid fa-chevron-up text-sm font-bold"></i>
+  </button>
+
+  <!-- Scripts -->
+  <script src="/js/app.js?v=43"></script>
+</body>
+</html>

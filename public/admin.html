@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Vishnu PRASHANTH Live Band Management</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706'
+            },
+            dark: {
+              900: '#000000',
+              850: '#0a0a0a',
+              800: '#141414',
+              700: '#262626'
+            }
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            sans: ['Cinzel', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body, h1, h2, h3, h4, h5, h6, p, span, a, div, td, th, label, input, select, textarea, button,
+    .rounded-full,
+    a[class*="rounded-full"],
+    a[class*="rounded-xl"],
+    a[class*="rounded-lg"] {
+      font-family: 'Cinzel', serif !important;
+      letter-spacing: 0.03em;
+    }
+  </style>
+</head>
+<body class="bg-black text-slate-200 antialiased min-h-screen flex flex-col relative">
+
+  <!-- Steady Fixed Background (bg-option-4.jpg) -->
+  <div class="fixed inset-0 z-0 pointer-events-none select-none">
+    <img src="/img/bg-option-4.jpg" alt="" class="w-full h-full object-cover opacity-60">
+    <div class="absolute inset-0 bg-black/45"></div>
+  </div>
+
+  <!-- Admin Top Navbar -->
+  <header class="bg-black/90 backdrop-blur-md border-b border-neutral-800 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <div class="flex items-center gap-3">
+        <a href="/" class="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-600 to-yellow-400 p-[2px] flex items-center justify-center">
+          <div class="w-full h-full bg-black rounded-full flex items-center justify-center text-gold-400">
+            <i class="fa-solid fa-guitar rotate-45 transform text-sm"></i>
+          </div>
+        </a>
+        <div>
+          <span class="font-cinzel font-bold text-white tracking-wider text-base">BAND MANAGER</span>
+          <span class="block text-[10px] text-gold-400 uppercase tracking-widest font-semibold">Vishnu PRASHANTH Live</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <a href="/" target="_blank" class="text-xs bg-neutral-900 hover:bg-neutral-800 text-slate-200 px-3 py-1.5 rounded-lg border border-neutral-700 transition flex items-center gap-1.5">
+          <i class="fa-solid fa-arrow-up-right-from-square text-gold-400"></i>
+          <span>View Public Site</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Admin Content Area -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 w-full relative z-10">
+    
+    <!-- Header with Stats -->
+    <div class="mb-8">
+      <h1 class="text-2xl font-cinzel font-bold text-white">Event Bookings & Schedule Portal</h1>
+      <p class="text-xs text-slate-400 mt-1">Manage performance dates, review event enquiries, and publish concert listings.</p>
+
+      <!-- Stat Badges Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 mt-6">
+        <div class="bg-black border border-white/80 ring-2 ring-red-600/85 ring-offset-2 ring-offset-dark-900 hover:ring-red-500 transition p-5 rounded-2xl flex flex-col justify-between shadow-lg">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-xs sm:text-sm font-bold text-red-400 font-cinzel tracking-wider">Enquiries</span>
+            <span class="w-8 h-8 rounded-xl bg-slate-800/80 border border-slate-600/40 flex items-center justify-center text-slate-300">
+              <i class="fa-solid fa-inbox text-sm"></i>
+            </span>
+          </div>
+          <div id="statTotal" class="text-3xl sm:text-4xl font-extrabold text-white font-cinzel">0</div>
+        </div>
+
+        <div class="bg-black border border-white/80 ring-2 ring-red-600/85 ring-offset-2 ring-offset-dark-900 hover:ring-red-500 transition p-5 rounded-2xl flex flex-col justify-between shadow-lg">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-xs sm:text-sm font-bold text-red-400 font-cinzel tracking-wider">Pending</span>
+            <span class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+              <i class="fa-solid fa-hourglass-half text-sm"></i>
+            </span>
+          </div>
+          <div id="statPending" class="text-3xl sm:text-4xl font-extrabold text-white font-cinzel">0</div>
+        </div>
+
+        <div class="bg-black border border-white/80 ring-2 ring-red-600/85 ring-offset-2 ring-offset-dark-900 hover:ring-red-500 transition p-5 rounded-2xl flex flex-col justify-between shadow-lg">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-xs sm:text-sm font-bold text-red-400 font-cinzel tracking-wider">Confirmed</span>
+            <span class="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+              <i class="fa-solid fa-circle-check text-sm"></i>
+            </span>
+          </div>
+          <div id="statConfirmed" class="text-3xl sm:text-4xl font-extrabold text-white font-cinzel">0</div>
+        </div>
+
+        <div class="bg-black border border-white/80 ring-2 ring-red-600/85 ring-offset-2 ring-offset-dark-900 hover:ring-red-500 transition p-5 rounded-2xl flex flex-col justify-between shadow-lg">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-xs sm:text-sm font-bold text-red-400 font-cinzel tracking-wider">Concerts</span>
+            <span class="w-8 h-8 rounded-xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400">
+              <i class="fa-solid fa-calendar-days text-sm"></i>
+            </span>
+          </div>
+          <div id="statEvents" class="text-3xl sm:text-4xl font-extrabold text-white font-cinzel">0</div>
+        </div>
+
+        <div class="bg-black border border-white/80 ring-2 ring-red-600/85 ring-offset-2 ring-offset-dark-900 hover:ring-red-500 transition p-5 rounded-2xl flex flex-col justify-between shadow-lg">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-xs sm:text-sm font-bold text-red-400 font-cinzel tracking-wider">YouTube Videos</span>
+            <span class="w-8 h-8 rounded-xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-500">
+              <i class="fa-brands fa-youtube text-sm"></i>
+            </span>
+          </div>
+          <div id="statYt" class="text-3xl sm:text-4xl font-extrabold text-white font-cinzel">0</div>
+        </div>
+
+        <div class="bg-black border border-white/80 ring-2 ring-red-600/85 ring-offset-2 ring-offset-dark-900 hover:ring-red-500 transition p-5 rounded-2xl flex flex-col justify-between shadow-lg">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-xs sm:text-sm font-bold text-red-400 font-cinzel tracking-wider">Instagram Reels</span>
+            <span class="w-8 h-8 rounded-xl bg-pink-500/15 border border-pink-500/30 flex items-center justify-center text-pink-500">
+              <i class="fa-brands fa-instagram text-sm"></i>
+            </span>
+          </div>
+          <div id="statReels" class="text-3xl sm:text-4xl font-extrabold text-white font-cinzel">0</div>
+        </div>
+
+        <div class="bg-black border border-white/80 ring-2 ring-red-600/85 ring-offset-2 ring-offset-dark-900 hover:ring-red-500 transition p-5 rounded-2xl flex flex-col justify-between shadow-lg">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-xs sm:text-sm font-bold text-red-400 font-cinzel tracking-wider">Music Tracks</span>
+            <span class="w-8 h-8 rounded-xl bg-gold-500/15 border border-gold-500/30 flex items-center justify-center text-gold-400">
+              <i class="fa-solid fa-music text-sm"></i>
+            </span>
+          </div>
+          <div id="statTracks" class="text-3xl sm:text-4xl font-extrabold text-white font-cinzel">0</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab navigation -->
+    <div class="flex flex-wrap items-center gap-2 sm:gap-4 border-b border-neutral-800 mb-6">
+      <button id="tabBookingsBtn" class="py-3 px-4 border-b-2 border-gold-400 text-gold-400 font-semibold text-xs sm:text-sm flex items-center gap-2">
+        <i class="fa-solid fa-envelope-open-text"></i> Event Enquiries
+      </button>
+      <button id="tabEventsBtn" class="py-3 px-4 border-b-2 border-transparent text-slate-400 hover:text-white font-semibold text-xs sm:text-sm flex items-center gap-2">
+        <i class="fa-solid fa-calendar-star"></i> Public Shows
+      </button>
+      <button id="tabYoutubeBtn" class="py-3 px-4 border-b-2 border-transparent text-slate-400 hover:text-white font-semibold text-xs sm:text-sm flex items-center gap-2">
+        <i class="fa-brands fa-youtube text-red-500"></i> YouTube Theater
+      </button>
+      <button id="tabReelsBtn" class="py-3 px-4 border-b-2 border-transparent text-slate-400 hover:text-white font-semibold text-xs sm:text-sm flex items-center gap-2">
+        <i class="fa-brands fa-instagram text-pink-500"></i> Instagram Reels
+      </button>
+      <button id="tabTracksBtn" class="py-3 px-4 border-b-2 border-transparent text-slate-400 hover:text-white font-semibold text-xs sm:text-sm flex items-center gap-2">
+        <i class="fa-solid fa-music text-gold-400"></i> Music Tracks
+      </button>
+      <button id="tabBandBtn" class="py-3 px-4 border-b-2 border-transparent text-slate-400 hover:text-white font-semibold text-xs sm:text-sm flex items-center gap-2">
+        <i class="fa-solid fa-users text-gold-400"></i> Band Members
+      </button>
+    </div>
+
+    <!-- TAB 1: BOOKING ENQUIRIES -->
+    <div id="tabBookingsSection">
+      
+      <!-- Filter and Search Bar -->
+      <div class="bg-dark-850 p-4 rounded-2xl border border-slate-800 mb-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2 w-full md:w-auto">
+          <span class="text-xs text-slate-400">Status:</span>
+          <select id="filterStatus" class="bg-dark-900 border border-slate-700 text-xs text-white rounded-lg px-3 py-2 focus:outline-none focus:border-gold-400">
+            <option value="all">All Statuses</option>
+            <option value="pending" selected>Pending Review</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="completed">Completed</option>
+            <option value="declined">Declined</option>
+          </select>
+        </div>
+
+        <div class="relative w-full md:w-72">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-500 text-xs"></i>
+          <input type="text" id="searchBookings" placeholder="Search client, phone, city..." class="w-full bg-dark-900 border border-slate-700 text-xs text-white pl-9 pr-3 py-2 rounded-lg focus:outline-none focus:border-gold-400">
+        </div>
+      </div>
+
+      <!-- Bookings Table Container -->
+      <div class="bg-dark-850 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs text-slate-300">
+            <thead class="bg-dark-800/80 uppercase text-[10px] tracking-wider text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="p-4">Client & Contact</th>
+                <th class="p-4">Event & Type</th>
+                <th class="p-4">Date & Venue</th>
+                <th class="p-4">Guests</th>
+                <th class="p-4">Status</th>
+                <th class="p-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsTableBody" class="divide-y divide-slate-800">
+              <!-- Populated via admin.js -->
+              <tr>
+                <td colspan="6" class="p-8 text-center text-slate-500">Loading bookings...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TAB 2: PUBLIC CONCERT SCHEDULE -->
+    <div id="tabEventsSection" class="hidden">
+      
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="text-lg font-bold text-white">Live Public Shows</h2>
+          <p class="text-xs text-slate-400">Publish concerts shown on the website's tour schedule.</p>
+        </div>
+        <button id="openNewEventModalBtn" class="bg-gold-500 hover:bg-gold-600 text-black font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-plus"></i> Add New Concert
+        </button>
+      </div>
+
+      <div class="bg-dark-850 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs text-slate-300">
+            <thead class="bg-dark-800/80 uppercase text-[10px] tracking-wider text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="p-4">Date</th>
+                <th class="p-4">Concert Title</th>
+                <th class="p-4">Venue & City</th>
+                <th class="p-4">Time</th>
+                <th class="p-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="eventsTableBody" class="divide-y divide-slate-800">
+              <!-- Populated via admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- TAB 3: YOUTUBE THEATER MANAGER -->
+    <div id="tabYoutubeSection" class="hidden">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-brands fa-youtube text-red-500"></i>
+            <span>YouTube Theater Videos</span>
+          </h2>
+          <p class="text-xs text-slate-400">Manage videos and concert sets that play in the in-page YouTube Theater.</p>
+        </div>
+        <button id="openNewYtModalBtn" class="bg-red-600 hover:bg-red-500 text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 transition shadow-lg shadow-red-950">
+          <i class="fa-solid fa-plus"></i> Add YouTube Video
+        </button>
+      </div>
+
+      <div class="bg-dark-850 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs text-slate-300">
+            <thead class="bg-dark-800/80 uppercase text-[10px] tracking-wider text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="p-4">Video & Preview</th>
+                <th class="p-4">Title & Details</th>
+                <th class="p-4">Category</th>
+                <th class="p-4">Duration</th>
+                <th class="p-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="youtubeTableBody" class="divide-y divide-slate-800">
+              <!-- Populated via admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: INSTAGRAM REELS STUDIO MANAGER -->
+    <div id="tabReelsSection" class="hidden">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-brands fa-instagram text-pink-500"></i>
+            <span>Instagram Reels Studio</span>
+          </h2>
+          <p class="text-xs text-slate-400">Manage vertical reels and short video bites playing inside the site's Reels Phone Deck.</p>
+        </div>
+        <button id="openNewReelModalBtn" class="bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 transition shadow-lg shadow-pink-950">
+          <i class="fa-solid fa-plus"></i> Add Instagram Reel
+        </button>
+      </div>
+
+      <div class="bg-dark-850 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs text-slate-300">
+            <thead class="bg-dark-800/80 uppercase text-[10px] tracking-wider text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="p-4">Preview</th>
+                <th class="p-4">Title & Caption</th>
+                <th class="p-4">Badge</th>
+                <th class="p-4">Stats</th>
+                <th class="p-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="reelsTableBody" class="divide-y divide-slate-800">
+              <!-- Populated via admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: MUSIC TRACKS MANAGER -->
+    <div id="tabTracksSection" class="hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-music text-gold-400"></i>
+            <span>Music & Signature Tracks</span>
+          </h2>
+          <p class="text-xs text-slate-400">Upload audio files (MP3, WAV, M4A, OGG), reorder with Up/Down, edit details, or replace audio anytime.</p>
+        </div>
+        <button id="openNewTrackModalBtn" class="bg-gradient-to-r from-yellow-400 to-amber-500 hover:brightness-110 text-black font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5 transition shadow-lg shadow-amber-500/20 self-start sm:self-auto">
+          <i class="fa-solid fa-cloud-arrow-up"></i> Upload / Add Track
+        </button>
+      </div>
+
+      <div class="bg-dark-850 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs text-slate-300">
+            <thead class="bg-dark-800/80 uppercase text-[10px] tracking-wider text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="p-4 w-24">Order</th>
+                <th class="p-4">Preview & Cover</th>
+                <th class="p-4">Track Title & Description</th>
+                <th class="p-4">Category & Duration</th>
+                <th class="p-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tracksTableBody" class="divide-y divide-slate-800">
+              <!-- Populated via admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: BAND MEMBERS MANAGER -->
+    <div id="tabBandSection" class="hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-users text-gold-400"></i>
+            <span>Meet The Powerhouse Band</span>
+          </h2>
+          <p class="text-xs text-slate-400">Edit band member names, titles/roles, descriptions, photos, or reorder with Up/Down.</p>
+        </div>
+        <button id="openNewBandModalBtn" class="bg-gradient-to-r from-yellow-400 to-amber-500 hover:brightness-110 text-black font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5 transition shadow-lg shadow-amber-500/20 self-start sm:self-auto">
+          <i class="fa-solid fa-user-plus"></i> Add Band Member
+        </button>
+      </div>
+
+      <div class="bg-dark-850 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs text-slate-300">
+            <thead class="bg-dark-800/80 uppercase text-[10px] tracking-wider text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="p-4 w-24">Order</th>
+                <th class="p-4">Photo</th>
+                <th class="p-4">Name & Role Title</th>
+                <th class="p-4">Description</th>
+                <th class="p-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="bandTableBody" class="divide-y divide-slate-800">
+              <!-- Populated via admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PERFORMANCE PACKAGES & FORMATS AVAILABLE -->
+      <div class="mt-10">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="text-lg font-bold text-white flex items-center gap-2">
+              <i class="fa-solid fa-layer-group text-gold-400"></i>
+              <span>Performance Packages &amp; Formats Available</span>
+            </h2>
+            <p class="text-xs text-slate-400">Add, edit, reorder, or delete the performance package cards shown below the band members.</p>
+          </div>
+          <button id="openNewPackageModalBtn" class="bg-gradient-to-r from-yellow-400 to-amber-500 hover:brightness-110 text-black font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5 transition shadow-lg shadow-amber-500/20 self-start sm:self-auto">
+            <i class="fa-solid fa-plus"></i> Add Package
+          </button>
+        </div>
+
+        <div class="bg-dark-850 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs text-slate-300">
+              <thead class="bg-dark-800/80 uppercase text-[10px] tracking-wider text-slate-400 border-b border-slate-800">
+                <tr>
+                  <th class="p-4 w-24">Order</th>
+                  <th class="p-4 w-16">Icon</th>
+                  <th class="p-4">Package Title</th>
+                  <th class="p-4">Description</th>
+                  <th class="p-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="packagesTableBody" class="divide-y divide-slate-800">
+                <!-- Populated via admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ADD CONCERT EVENT MODAL -->
+  <div id="eventModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-dark-850 border border-slate-700 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
+        <h3 class="font-cinzel text-lg font-bold text-white">Add New Concert / Show</h3>
+        <button id="closeEventModalBtn" class="text-slate-400 hover:text-white p-2">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="createEventForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Show / Concert Title *</label>
+          <input type="text" name="title" required placeholder="e.g. Vaikom Violin Fest" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Category</label>
+            <input type="text" name="event_type" placeholder="e.g. Public Concert, Fusion Night" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Event Date *</label>
+            <input type="date" name="event_date" required class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Venue *</label>
+            <input type="text" name="venue" required placeholder="e.g. Durbar Hall Ground" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">City *</label>
+            <input type="text" name="city" required placeholder="e.g. Kochi, Kottayam" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Time</label>
+            <input type="text" name="time" placeholder="e.g. 7:00 PM" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Status</label>
+            <select name="status" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+              <option value="upcoming">Upcoming</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Description / Highlights</label>
+          <textarea name="description" rows="2" placeholder="Brief note on performance highlights or guest artists..." class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none"></textarea>
+        </div>
+
+        <div class="pt-4 flex items-center justify-end gap-3">
+          <button type="button" id="cancelEventModalBtn" class="px-4 py-2.5 rounded-xl border border-slate-700 text-xs text-slate-300 hover:bg-slate-800">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-500 text-black font-bold text-xs">Save Concert</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD YOUTUBE VIDEO MODAL -->
+  <div id="ytModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-dark-850 border border-slate-700 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
+        <h3 class="font-cinzel text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-brands fa-youtube text-red-500"></i> Add YouTube Video
+        </h3>
+        <button id="closeYtModalBtn" class="text-slate-400 hover:text-white p-2">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="createYtForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Video Title *</label>
+          <input type="text" name="title" required placeholder="e.g. Carnatic Fusion Symphony Live in Kochi" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-red-500 outline-none">
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Category / Tag *</label>
+            <input type="text" name="category" required placeholder="e.g. Carnatic Fusion, Film Medley" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-red-500 outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Duration</label>
+            <input type="text" name="duration" placeholder="e.g. 12 mins, 5:40" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-red-500 outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">YouTube URL or Video ID *</label>
+          <input type="text" name="video_id" required placeholder="e.g. 5qap5aO4i9A or https://youtu.be/..." class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-red-500 outline-none font-mono text-[11px]">
+          <span class="text-[10px] text-slate-500 mt-1 block">Paste full YouTube link or just the 11-character video ID.</span>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Custom Thumbnail Image URL (Optional)</label>
+          <input type="url" name="thumbnail_url" placeholder="Leave blank to automatically use YouTube thumbnail" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-red-500 outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Description / Subtitle</label>
+          <textarea name="description" rows="2" placeholder="Performance details, instrument lineup..." class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-red-500 outline-none"></textarea>
+        </div>
+
+        <div class="pt-4 flex items-center justify-end gap-3">
+          <button type="button" id="cancelYtModalBtn" class="px-4 py-2.5 rounded-xl border border-slate-700 text-xs text-slate-300 hover:bg-slate-800">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs shadow-lg shadow-red-950">Add Video</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- EDIT YOUTUBE VIDEO MODAL -->
+  <div id="editYtModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-dark-850 border border-slate-700 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
+        <h3 class="font-cinzel text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-pen-to-square text-amber-400"></i> Edit YouTube Video
+        </h3>
+        <button id="closeEditYtModalBtn" class="text-slate-400 hover:text-white p-2">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="editYtForm" class="space-y-4">
+        <input type="hidden" name="id" id="edit_yt_id">
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Video Title *</label>
+          <input type="text" name="title" id="edit_yt_title" required placeholder="e.g. Carnatic Fusion Symphony Live in Kochi" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-amber-400 outline-none">
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Category / Tag *</label>
+            <input type="text" name="category" id="edit_yt_category" required placeholder="e.g. Carnatic Fusion, Film Medley" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-amber-400 outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Duration</label>
+            <input type="text" name="duration" id="edit_yt_duration" placeholder="e.g. 12 mins, 5:40" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-amber-400 outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">YouTube URL or Video ID *</label>
+          <input type="text" name="video_id" id="edit_yt_video_id" required placeholder="e.g. 5qap5aO4i9A or https://youtu.be/..." class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-amber-400 outline-none font-mono text-[11px]">
+          <span class="text-[10px] text-slate-500 mt-1 block">Paste full YouTube link or just the 11-character video ID.</span>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Custom Thumbnail Image URL (Optional)</label>
+          <input type="url" name="thumbnail_url" id="edit_yt_thumbnail_url" placeholder="Leave blank to automatically use YouTube thumbnail" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-amber-400 outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Description / Subtitle</label>
+          <textarea name="description" id="edit_yt_description" rows="2" placeholder="Performance details, instrument lineup..." class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-amber-400 outline-none"></textarea>
+        </div>
+
+        <div class="pt-4 flex items-center justify-end gap-3">
+          <button type="button" id="cancelEditYtModalBtn" class="px-4 py-2.5 rounded-xl border border-slate-700 text-xs text-slate-300 hover:bg-slate-800">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-bold text-xs shadow-lg shadow-amber-950">Update Video</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD INSTAGRAM REEL MODAL -->
+  <div id="reelModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-dark-850 border border-slate-700 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
+        <h3 class="font-cinzel text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-brands fa-instagram text-pink-500"></i> Add Instagram Reel
+        </h3>
+        <button id="closeReelModalBtn" class="text-slate-400 hover:text-white p-2">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="createReelForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Reel Title / Hook *</label>
+          <input type="text" name="title" required placeholder="e.g. Rapid Swara Electric Violin" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-pink-500 outline-none">
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Badge Tag</label>
+            <input type="text" name="badge" placeholder="e.g. REEL, ACOUSTIC, LIVE STAGE" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-pink-500 outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Likes Count</label>
+            <input type="text" name="likes_count" placeholder="e.g. 4.2k" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-pink-500 outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Instagram Reel Link or Video Stream URL (.mp4) *</label>
+          <input type="text" name="video_url" required placeholder="e.g. https://www.instagram.com/reel/C7OeVSoxCNI/ or https://cdn.example.com/video.mp4" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-pink-500 outline-none font-mono text-[11px]">
+          <span class="text-[10px] text-slate-500 mt-1 block">Paste any Instagram Reel link (<code class="text-pink-400">instagram.com/reel/...</code> or <code class="text-pink-400">instagram.com/p/...</code>) or direct video file.</span>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Cover Poster Image URL</label>
+          <input type="text" name="poster_url" placeholder="e.g. /img/vishnu-prashanth.jpg" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-pink-500 outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Reel Caption</label>
+          <textarea name="caption" rows="2" placeholder="Caption with hashtags..." class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-pink-500 outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Audio Track Name</label>
+          <input type="text" name="audio_label" placeholder="e.g. Original Audio - Vishnu Prasanth" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-pink-500 outline-none">
+        </div>
+
+        <div class="pt-4 flex items-center justify-end gap-3">
+          <button type="button" id="cancelReelModalBtn" class="px-4 py-2.5 rounded-xl border border-slate-700 text-xs text-slate-300 hover:bg-slate-800">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-bold text-xs shadow-lg shadow-pink-950">Add Reel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- EDIT INSTAGRAM REEL MODAL -->
+  <div id="editReelModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-dark-850 border border-slate-700 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
+        <h3 class="font-cinzel text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-pen-to-square text-pink-400"></i> Edit Instagram Reel
+        </h3>
+        <button id="closeEditReelModalBtn" class="text-slate-400 hover:text-white p-2">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="editReelForm" class="space-y-4">
+        <input type="hidden" name="id" id="edit_reel_id">
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Reel Title / Hook *</label>
+          <input type="text" name="title" id="edit_reel_title" required placeholder="e.g. Rapid Swara Electric Violin" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-pink-500 outline-none">
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Badge Tag</label>
+            <input type="text" name="badge" id="edit_reel_badge" placeholder="e.g. REEL, ACOUSTIC, LIVE STAGE" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-pink-500 outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Likes Count</label>
+            <input type="text" name="likes_count" id="edit_reel_likes" placeholder="e.g. 4.2k" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-pink-500 outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Instagram Reel Link or Video Stream URL (.mp4) *</label>
+          <input type="text" name="video_url" id="edit_reel_video_url" required placeholder="e.g. https://www.instagram.com/reel/C7OeVSoxCNI/ or https://cdn.example.com/video.mp4" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-pink-500 outline-none font-mono text-[11px]">
+          <span class="text-[10px] text-slate-500 mt-1 block">Paste any Instagram Reel link (<code class="text-pink-400">instagram.com/reel/...</code> or <code class="text-pink-400">instagram.com/p/...</code>) or direct video file.</span>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Cover Poster Image URL</label>
+          <input type="text" name="poster_url" id="edit_reel_poster_url" placeholder="e.g. /img/vishnu-prashanth.jpg" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-pink-500 outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Reel Caption</label>
+          <textarea name="caption" id="edit_reel_caption" rows="2" placeholder="Caption with hashtags..." class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-pink-500 outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Audio Track Name</label>
+          <input type="text" name="audio_label" id="edit_reel_audio" placeholder="e.g. Original Audio - Vishnu Prasanth" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-pink-500 outline-none">
+        </div>
+
+        <div class="pt-4 flex items-center justify-end gap-3">
+          <button type="button" id="cancelEditReelModalBtn" class="px-4 py-2.5 rounded-xl border border-slate-700 text-xs text-slate-300 hover:bg-slate-800">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-bold text-xs shadow-lg shadow-pink-950">Update Reel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD / UPLOAD MUSIC TRACK MODAL -->
+  <div id="trackModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-dark-850 border border-slate-700 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative my-8">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
+        <h3 class="font-cinzel text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-music text-gold-400"></i> Upload / Add Audio Track
+        </h3>
+        <button id="closeTrackModalBtn" class="text-slate-400 hover:text-white p-2">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="createTrackForm" class="space-y-4">
+        <div class="bg-dark-900/90 border border-dashed border-gold-500/40 rounded-2xl p-4">
+          <label class="block text-xs font-bold text-gold-400 mb-2">
+            <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Upload Audio File (MP3, WAV, M4A, OGG)
+          </label>
+          <input type="file" id="newTrackFileInput" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-gold-500 file:text-black hover:file:bg-gold-400 cursor-pointer">
+          <div id="newTrackUploadStatus" class="text-[11px] text-slate-400 mt-2">Select an audio file from your computer or paste a direct URL below.</div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Audio File Path / URL *</label>
+          <input type="text" name="audio_url" id="new_track_audio_url" required placeholder="/audio/my-track.mp3 or https://..." class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Track Title *</label>
+          <input type="text" name="title" id="new_track_title" required placeholder="e.g. Raga Vasantha Fusion Symphony" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Category *</label>
+            <select name="category" id="new_track_category" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+              <option value="Carnatic Fusion">Carnatic Fusion</option>
+              <option value="Acoustic Solo">Acoustic Solo</option>
+              <option value="Film Instrumental">Film Instrumental</option>
+              <option value="Devotional Rock">Devotional Rock</option>
+              <option value="Live Stage Recording">Live Stage Recording</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Duration (auto-detected)</label>
+            <input type="text" name="duration" id="new_track_duration" placeholder="e.g. 4:45" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Cover Art Image (Upload or URL)</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" name="cover_art" id="new_track_cover_art" placeholder="/img/vishnu-prashanth.jpg" class="flex-1 bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+            <label class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 cursor-pointer flex items-center justify-center gap-1.5 border border-slate-700">
+              <i class="fa-solid fa-image text-gold-400"></i> Upload Cover
+              <input type="file" id="newTrackCoverInput" accept="image/*" class="hidden">
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Description</label>
+          <textarea name="description" id="new_track_description" rows="2" placeholder="Brief description of the track or ragam..." class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none"></textarea>
+        </div>
+
+        <div class="pt-4 flex items-center justify-end gap-3">
+          <button type="button" id="cancelTrackModalBtn" class="px-4 py-2.5 rounded-xl border border-slate-700 text-xs text-slate-300 hover:bg-slate-800">Cancel</button>
+          <button type="submit" id="saveNewTrackBtn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 hover:brightness-110 text-black font-bold text-xs shadow-lg shadow-amber-500/20">Save Track</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- EDIT / REPLACE MUSIC TRACK MODAL -->
+  <div id="editTrackModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-dark-850 border border-slate-700 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative my-8">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
+        <h3 class="font-cinzel text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-pen-to-square text-gold-400"></i> <span id="editTrackModalTitle">Edit / Replace Audio Track</span>
+        </h3>
+        <button id="closeEditTrackModalBtn" class="text-slate-400 hover:text-white p-2">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="editTrackForm" class="space-y-4">
+        <input type="hidden" id="edit_track_id">
+
+        <div class="bg-dark-900/90 border border-dashed border-gold-500/40 rounded-2xl p-4">
+          <label class="block text-xs font-bold text-gold-400 mb-2">
+            <i class="fa-solid fa-file-arrow-up mr-1"></i> Replace Audio File (MP3, WAV, M4A, OGG)
+          </label>
+          <input type="file" id="editTrackFileInput" accept="audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-gold-500 file:text-black hover:file:bg-gold-400 cursor-pointer">
+          <div id="editTrackUploadStatus" class="text-[11px] text-slate-400 mt-2">Choose a new audio file to replace the existing audio, or edit the URL below.</div>
+          <audio id="editTrackAudioPreview" controls class="w-full mt-3 h-9"></audio>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Audio File Path / URL *</label>
+          <input type="text" name="audio_url" id="edit_track_audio_url" required class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Track Title *</label>
+          <input type="text" name="title" id="edit_track_title" required class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Category *</label>
+            <select name="category" id="edit_track_category" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+              <option value="Carnatic Fusion">Carnatic Fusion</option>
+              <option value="Acoustic Solo">Acoustic Solo</option>
+              <option value="Film Instrumental">Film Instrumental</option>
+              <option value="Devotional Rock">Devotional Rock</option>
+              <option value="Live Stage Recording">Live Stage Recording</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Duration</label>
+            <input type="text" name="duration" id="edit_track_duration" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Cover Art Image (Upload or URL)</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="text" name="cover_art" id="edit_track_cover_art" class="flex-1 bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+            <label class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 cursor-pointer flex items-center justify-center gap-1.5 border border-slate-700">
+              <i class="fa-solid fa-image text-gold-400"></i> Replace Cover
+              <input type="file" id="editTrackCoverInput" accept="image/*" class="hidden">
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Description</label>
+          <textarea name="description" id="edit_track_description" rows="2" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none"></textarea>
+        </div>
+
+        <div class="pt-4 flex items-center justify-end gap-3">
+          <button type="button" id="cancelEditTrackModalBtn" class="px-4 py-2.5 rounded-xl border border-slate-700 text-xs text-slate-300 hover:bg-slate-800">Cancel</button>
+          <button type="submit" id="updateTrackBtn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 hover:brightness-110 text-black font-bold text-xs shadow-lg shadow-amber-500/20">Update Track</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD BAND MEMBER MODAL -->
+  <div id="bandModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-dark-850 border border-slate-700 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative my-8">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
+        <h3 class="font-cinzel text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-user-plus text-gold-400"></i> Add Band Member
+        </h3>
+        <button id="closeBandModalBtn" class="text-slate-400 hover:text-white p-2">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="createBandForm" class="space-y-4">
+        <div class="flex items-center gap-4 bg-dark-900/90 border border-dashed border-gold-500/40 rounded-2xl p-4">
+          <img id="newBandPhotoPreview" src="/img/vishnu-prashanth.jpg" alt="Preview" class="w-16 h-16 rounded-full object-cover border-2 border-gold-400 flex-shrink-0">
+          <div class="flex-1 min-w-0">
+            <label class="block text-xs font-bold text-gold-400 mb-1.5">
+              <i class="fa-solid fa-camera mr-1"></i> Upload Member Photo
+            </label>
+            <input type="file" id="newBandImageInput" accept="image/*" class="block w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-gold-500 file:text-black hover:file:bg-gold-400 cursor-pointer">
+            <div id="newBandUploadStatus" class="text-[11px] text-slate-400 mt-1">Or paste an image URL below.</div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Image Path / URL</label>
+          <input type="text" name="image_url" id="new_band_image_url" placeholder="/img/vishnu-prashanth.jpg" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Member Name *</label>
+          <input type="text" name="name" id="new_band_name" required placeholder="e.g. Nikhil Raj" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Role / Title *</label>
+          <input type="text" name="role" id="new_band_role" required placeholder="e.g. Keyboards & Synth Orchestration" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Description</label>
+          <textarea name="description" id="new_band_description" rows="3" placeholder="Instruments, style, and musical highlights..." class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none"></textarea>
+        </div>
+
+        <div class="pt-4 flex items-center justify-end gap-3">
+          <button type="button" id="cancelBandModalBtn" class="px-4 py-2.5 rounded-xl border border-slate-700 text-xs text-slate-300 hover:bg-slate-800">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 hover:brightness-110 text-black font-bold text-xs shadow-lg shadow-amber-500/20">Save Member</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- EDIT BAND MEMBER MODAL -->
+  <div id="editBandModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-dark-850 border border-slate-700 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative my-8">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
+        <h3 class="font-cinzel text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-pen-to-square text-gold-400"></i> Edit Band Member
+        </h3>
+        <button id="closeEditBandModalBtn" class="text-slate-400 hover:text-white p-2">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="editBandForm" class="space-y-4">
+        <input type="hidden" id="edit_band_id">
+
+        <div class="flex items-center gap-4 bg-dark-900/90 border border-dashed border-gold-500/40 rounded-2xl p-4">
+          <img id="editBandPhotoPreview" src="/img/vishnu-prashanth.jpg" alt="Preview" class="w-16 h-16 rounded-full object-cover border-2 border-gold-400 flex-shrink-0">
+          <div class="flex-1 min-w-0">
+            <label class="block text-xs font-bold text-gold-400 mb-1.5">
+              <i class="fa-solid fa-camera mr-1"></i> Upload / Replace Member Photo
+            </label>
+            <input type="file" id="editBandImageInput" accept="image/*" class="block w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-gold-500 file:text-black hover:file:bg-gold-400 cursor-pointer">
+            <div id="editBandUploadStatus" class="text-[11px] text-slate-400 mt-1">Select a new photo to replace, or edit URL below.</div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Image Path / URL</label>
+          <input type="text" name="image_url" id="edit_band_image_url" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Member Name *</label>
+          <input type="text" name="name" id="edit_band_name" required class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Role / Title *</label>
+          <input type="text" name="role" id="edit_band_role" required class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Description</label>
+          <textarea name="description" id="edit_band_description" rows="3" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none"></textarea>
+        </div>
+
+        <div class="pt-4 flex items-center justify-end gap-3">
+          <button type="button" id="cancelEditBandModalBtn" class="px-4 py-2.5 rounded-xl border border-slate-700 text-xs text-slate-300 hover:bg-slate-800">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 hover:brightness-110 text-black font-bold text-xs shadow-lg shadow-amber-500/20">Update Member</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADD PACKAGE MODAL -->
+  <div id="packageModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-dark-850 border border-slate-700 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative my-8">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
+        <h3 class="font-cinzel text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-layer-group text-gold-400"></i> Add Performance Package
+        </h3>
+        <button id="closePackageModalBtn" class="text-slate-400 hover:text-white p-2">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="createPackageForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Package Title *</label>
+          <input type="text" name="title" id="new_pkg_title" required placeholder="e.g. Acoustic Strings Trio" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Icon Style</label>
+            <select name="icon" id="new_pkg_icon" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+              <option value="fa-solid fa-feather">Feather (Acoustic)</option>
+              <option value="fa-solid fa-guitar">Guitar / Fusion</option>
+              <option value="fa-solid fa-landmark">Landmark (Classical)</option>
+              <option value="fa-solid fa-music">Music Note</option>
+              <option value="fa-solid fa-crown">Crown (VIP / Luxury)</option>
+              <option value="fa-solid fa-drum">Percussion / Drum</option>
+            </select>
+          </div>
+          <div class="flex items-end pb-2">
+            <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+              <input type="checkbox" name="is_featured" id="new_pkg_featured" class="rounded border-slate-700 bg-dark-900 text-gold-400">
+              <span>Highlight Gold Border</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Description *</label>
+          <textarea name="description" id="new_pkg_description" rows="3" required placeholder="Package instruments, ensemble size, and ideal events..." class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none"></textarea>
+        </div>
+
+        <div class="pt-4 flex items-center justify-end gap-3">
+          <button type="button" id="cancelPackageModalBtn" class="px-4 py-2.5 rounded-xl border border-slate-700 text-xs text-slate-300 hover:bg-slate-800">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 hover:brightness-110 text-black font-bold text-xs shadow-lg shadow-amber-500/20">Save Package</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- EDIT PACKAGE MODAL -->
+  <div id="editPackageModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-dark-850 border border-slate-700 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl relative my-8">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800 mb-6">
+        <h3 class="font-cinzel text-lg font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-pen-to-square text-gold-400"></i> Edit Performance Package
+        </h3>
+        <button id="closeEditPackageModalBtn" class="text-slate-400 hover:text-white p-2">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <form id="editPackageForm" class="space-y-4">
+        <input type="hidden" id="edit_pkg_id">
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Package Title *</label>
+          <input type="text" name="title" id="edit_pkg_title" required class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 mb-1">Icon Style</label>
+            <select name="icon" id="edit_pkg_icon" class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none">
+              <option value="fa-solid fa-feather">Feather (Acoustic)</option>
+              <option value="fa-solid fa-guitar">Guitar / Fusion</option>
+              <option value="fa-solid fa-landmark">Landmark (Classical)</option>
+              <option value="fa-solid fa-music">Music Note</option>
+              <option value="fa-solid fa-crown">Crown (VIP / Luxury)</option>
+              <option value="fa-solid fa-drum">Percussion / Drum</option>
+            </select>
+          </div>
+          <div class="flex items-end pb-2">
+            <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
+              <input type="checkbox" name="is_featured" id="edit_pkg_featured" class="rounded border-slate-700 bg-dark-900 text-gold-400">
+              <span>Highlight Gold Border</span>
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1">Description *</label>
+          <textarea name="description" id="edit_pkg_description" rows="3" required class="w-full bg-dark-900 border border-slate-700 text-xs text-white p-3 rounded-xl focus:border-gold-400 outline-none"></textarea>
+        </div>
+
+        <div class="pt-4 flex items-center justify-end gap-3">
+          <button type="button" id="cancelEditPackageModalBtn" class="px-4 py-2.5 rounded-xl border border-slate-700 text-xs text-slate-300 hover:bg-slate-800">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-yellow-400 to-amber-500 hover:brightness-110 text-black font-bold text-xs shadow-lg shadow-amber-500/20">Update Package</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/admin.js?v=8"></script>
+</body>
+</html>
